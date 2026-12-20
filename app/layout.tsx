@@ -2,22 +2,25 @@ import type { Metadata } from "next";
 
 import "@/styles/globals.css";
 
+import { CRTTransitionProvider } from "@/components/CRTTransitionProvider";
+import { CRTTransitionOverlay } from "@/components/CRTTransitionOverlay";
+
 export const metadata: Metadata = {
-  title: "Devesh Gautam — Projects",
-  description: "Personal portfolio of Devesh Gautam. Retro CRT / Macintosh-inspired interface with Projects and Blogs.",
+  title: "Devesh Gautam — Home",
+  description: "Personal portfolio of Devesh Gautam. Retro CRT / Macintosh-inspired interface.",
   metadataBase: new URL("https://deveshgautam.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Devesh Gautam — Projects",
+    title: "Devesh Gautam — Home",
     description: "Personal portfolio of Devesh Gautam.",
     type: "website",
     url: "/",
   },
   twitter: {
     card: "summary",
-    title: "Devesh Gautam — Projects",
+    title: "Devesh Gautam — Home",
     description: "Personal portfolio of Devesh Gautam.",
   },
 };
@@ -34,7 +37,10 @@ export default function RootLayout({
         <div className="crt-scanlines" aria-hidden="true" />
         <div className="crt-noise" aria-hidden="true" />
         <div className="crt-vignette" aria-hidden="true" />
-        {children}
+        <CRTTransitionProvider>
+          {children}
+          <CRTTransitionOverlay />
+        </CRTTransitionProvider>
       </body>
     </html>
   );

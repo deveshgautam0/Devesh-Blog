@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 import { siteConfig } from "@/lib/site-config";
 import { Button } from "./Button";
 
@@ -17,10 +15,10 @@ export function HeroSection() {
         <p className="hero-intro">I build things for the internet.</p>
         <p className="hero-support">Retro CRT interface. Projects. Blogs.</p>
         <div className="hero-actions">
-          <Button variant="primary" size="lg" asChild href="/projects">
+          <Button variant="primary" size="lg" href="/projects">
             VIEW PROJECTS
           </Button>
-          <Button variant="secondary" size="lg" asChild href="/blogs">
+          <Button variant="secondary" size="lg" href="/blogs">
             READ BLOGS
           </Button>
         </div>

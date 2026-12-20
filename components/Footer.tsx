@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { CRTLink } from "./CRTLink";
 
 import { siteConfig } from "@/lib/site-config";
 import { Button } from "./Button";
-
 function SocialLink({
   href,
   label,
@@ -46,9 +45,13 @@ export function Footer() {
     <footer className="site-footer" role="contentinfo">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link href="/" className="nav-logo" aria-label="Devesh Gautam — Home">
+          <CRTLink
+            href="/"
+            className="nav-logo"
+            aria-label="Devesh Gautam — Home"
+          >
             [ DG ]
-          </Link>
+          </CRTLink>
           <div className="footer-brand-info">
             <span className="display-xs">{siteConfig.brandName}</span>
           </div>
@@ -85,15 +88,17 @@ export function Footer() {
         </div>
 
         <div className="footer-actions">
-          <Button
-            variant="text"
-            size="sm"
-            asChild
+          <a
             href="#top"
+            className="btn btn--text btn-sm mono"
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.href = "#top";
+            }}
             aria-label="Back to top"
           >
             BACK TO TOP
-          </Button>
+          </a>
         </div>
 
         <div className="footer-status">

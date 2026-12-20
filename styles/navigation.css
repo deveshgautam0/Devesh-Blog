@@ -64,12 +64,34 @@
   color: var(--accent);
   border-color: var(--accent);
   background: rgba(237, 103, 15, 0.06);
+  position: relative;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
 }
 
 .nav-link--active {
   color: var(--accent);
   border-color: var(--accent);
   background: rgba(237, 103, 15, 0.06);
+  position: relative;
+}
+
+.nav-link--active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
 }
 
 .nav-status {

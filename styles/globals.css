@@ -29,3 +29,6 @@
 
 /* 9. Home page */
 @import "./home.css";
+
+/* 10. CRT transition */
+@import "./transition.css";

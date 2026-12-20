@@ -4,6 +4,8 @@
    Subtle enough that content remains readable.
    ============================================================ */
 
+/* --- Global CRT overlay layers --- */
+
 .crt-overlay {
   position: fixed;
   inset: 0;
@@ -17,8 +19,8 @@
   inset: 0;
   background: repeating-linear-gradient(
     to bottom,
-    transparent 0 2px,
-    rgba(0, 0, 0, 0.10) 2px 3px
+    transparent 0 3px,
+    rgba(0, 0, 0, 0.08) 3px 4px
   );
   pointer-events: none;
   z-index: 1;
@@ -27,8 +29,8 @@
 .crt-noise {
   position: absolute;
   inset: 0;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 2;
 }
@@ -38,12 +40,14 @@
   inset: 0;
   background: radial-gradient(
     ellipse at center,
-    transparent 55%,
-    rgba(0, 0, 0, 0.30) 100%
+    transparent 50%,
+    rgba(0, 0, 0, 0.35) 100%
   );
   pointer-events: none;
   z-index: 3;
 }
+
+/* --- Phosphor glow (restrained) --- */
 
 .crt-phosphor-glow {
   position: relative;
@@ -55,16 +59,67 @@
   inset: 0;
   background: radial-gradient(
     circle at center,
-    rgba(237, 103, 15, 0.06) 0%,
-    transparent 70%
+    rgba(237, 103, 15, 0.05) 0%,
+    transparent 75%
   );
   pointer-events: none;
   border-radius: 2px;
 }
 
+.phosphor-text {
+  text-shadow: 0 0 6px rgba(237, 103, 15, 0.35);
+}
+
+.phosphor-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: crt-led-pulse 3s ease-in-out infinite;
+}
+
+/* --- Dither patterns (ordered/Bayer-style) --- */
+
 .dither-bg {
   background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23111110'/%3E%3Cpath fill='%231d1b19' d='M0 0h2v2H0zM2 2h2v2H2z'/%3E%3C/svg%3E");
 }
+
+.dither-checkerboard {
+  background-image: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='8' height='8' fill='%23111110'/%3E%3Cpath fill='%231d1b19' d='M0 0h4v4H0zM4 4h4v4H4z'/%3E%3C/svg%3E");
+}
+
+.dither-landscape {
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='%23080808'/%3E%3Cpath fill='%231d1b19' d='M0 12l4-2l4 2l4-3l4 3l4-2l4 2v4H0z'/%3E%3Cpath fill='%23292724' d='M0 14l2-1l2 1l2-1l2 1l2-1l2 1v2H0z'/%3E%3Ccircle cx='12' cy='3' r='1' fill='%23c3c0b8'/%3E%3Ccircle cx='4' cy='4' r='1' fill='%23c3c0b8'/%3E%3Ccircle cx='8' cy='2' r='1' fill='%23c3c0b8'/%3E%3C/svg%3E");
+}
+
+.dither-stars {
+  background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Ccircle cx='4' cy='4' r='0.5' fill='%23f3f1ec'/%3E%3Ccircle cx='10' cy='8' r='0.5' fill='%23c3c0b8'/%3E%3Ccircle cx='18' cy='6' r='0.5' fill='%23aaa7a0'/%3E%3Ccircle cx='26' cy='10' r='0.5' fill='%23f3f1ec'/%3E%3Ccircle cx='6' cy='14' r='0.5' fill='%23c3c0b8'/%3E%3Ccircle cx='14' cy='18' r='0.5' fill='%23aaa7a0'/%3E%3Ccircle cx='22' cy='12' r='0.5' fill='%23f3f1ec'/%3E%3Ccircle cx='28' cy='20' r='0.5' fill='%23c3c0b8'/%3E%3Ccircle cx='8' cy='24' r='0.5' fill='%23aaa7a0'/%3E%3Ccircle cx='20' cy='26' r='0.5' fill='%23f3f1ec'/%3E%3Ccircle cx='12' cy='30' r='0.5' fill='%23c3c0b8'/%3E%3C/svg%3E");
+}
+
+.dither-halftone {
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='12' height='12' fill='%23080808'/%3E%3Ccircle cx='3' cy='3' r='1.2' fill='%231d1b19'/%3E%3Ccircle cx='9' cy='3' r='0.8' fill='%231d1b19'/%3E%3Ccircle cx='3' cy='9' r='0.8' fill='%231d1b19'/%3E%3Ccircle cx='9' cy='9' r='1.2' fill='%231d1b19'/%3E%3C/svg%3E");
+}
+
+/* --- Decorative pixel elements --- */
+
+.pixel-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.pixel-landscape {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+/* --- Image rendering --- */
 
 .image-pixelated {
   image-rendering: pixelated;
@@ -74,13 +129,15 @@
   image-rendering: auto;
 }
 
+/* --- Subtle flicker --- */
+
 .crt-flicker {
-  animation: crt-flicker 8s ease-in-out infinite;
+  animation: crt-flicker 10s ease-in-out infinite;
 }
 
 @keyframes crt-flicker {
   0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.30; }
+  40%, 60% { opacity: 0.32; }
   95%, 96% { opacity: 0.28; }
 }
 
@@ -100,11 +157,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   .crt-flicker,
-  .crt-led {
+  .crt-led,
+  .phosphor-led {
     animation: none;
-    opacity: 0.35;
-  }
-  .crt-led {
     opacity: 1;
+  }
+}
+
+@media (max-width: 699px) {
+  .crt-overlay {
+    opacity: 0.25;
+  }
+  .crt-noise {
+    opacity: 0.015;
   }
 }

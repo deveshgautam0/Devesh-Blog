@@ -1,0 +1,146 @@
+/* ============================================================
+   CRT TELEVISION TRANSITION
+   Power-down / line-collapse / power-on effect
+   ============================================================ */
+
+.crt-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.05s ease;
+}
+
+.crt-transition-overlay.active {
+  opacity: 1;
+}
+
+.crt-transition-overlay.settling {
+  animation: crt-settle-flicker 0.08s ease-in-out;
+}
+
+.crt-transition-screen {
+  position: absolute;
+  inset: 0;
+  background: var(--screen);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.crt-transition-screen.collapsed {
+  animation: crt-collapse 0.2s ease-in forwards;
+}
+
+.crt-transition-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--phosphor);
+  margin-top: -1px;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.crt-transition-line.visible {
+  opacity: 1;
+}
+
+.crt-transition-line.contracted {
+  animation: crt-contract-line 0.1s ease-in forwards;
+}
+
+@keyframes crt-collapse {
+  0% {
+    transform: scaleY(1);
+    filter: brightness(1);
+  }
+  55% {
+    transform: scaleY(0.012);
+    filter: brightness(1.8);
+  }
+  100% {
+    transform: scaleY(0.012);
+    filter: brightness(2.2);
+  }
+}
+
+@keyframes crt-contract-line {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.02);
+  }
+}
+
+@keyframes crt-expand-line {
+  0% {
+    transform: scaleX(0.02);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes crt-expand-screen {
+  0% {
+    transform: scaleY(0.012);
+    filter: brightness(2.2);
+  }
+  100% {
+    transform: scaleY(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes crt-settle-flicker {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.25);
+  }
+}
+
+/* Power-on animation is driven by JS state: line expands first,
+   then screen expands. We use animation classes applied by JS. */
+
+.crt-transition-line.power-on-line {
+  animation: crt-expand-line 0.18s ease-out forwards;
+}
+
+.crt-transition-screen.power-on-screen {
+  animation: crt-expand-screen 0.18s ease-out forwards;
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .crt-transition-overlay {
+    transition: opacity 0.1s ease;
+  }
+
+  .crt-transition-overlay.active {
+    opacity: 0.6;
+  }
+
+  .crt-transition-overlay.settling {
+    animation: none;
+  }
+
+  .crt-transition-screen,
+  .crt-transition-line {
+    animation: none !important;
+    transition: opacity 0.1s ease;
+  }
+
+  .crt-transition-screen.collapsed,
+  .crt-transition-line.contracted {
+    opacity: 0;
+  }
+}

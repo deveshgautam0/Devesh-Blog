@@ -25,6 +25,7 @@ export type BlogPost = {
   excerpt: string;
   coverImage?: string;
   publishedAt: string;
+  readingTime?: string;
   category?: string;
   tags?: string[];
   content: string;

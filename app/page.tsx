@@ -1,9 +1,5 @@
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { HeroSection } from "@/components/HeroSection";
-import { RetroComputer } from "@/components/RetroComputer";
-import { FeaturedProjects } from "@/components/FeaturedProjects";
-import { BlogPreview } from "@/components/BlogPreview";
+import { getFeaturedProjects, getPublishedBlogPosts } from "@/lib/content";
+import HomeClient from "./home-client";
 
 export const metadata = {
   title: "Devesh Gautam — Home",
@@ -24,15 +20,9 @@ export const metadata = {
   },
 };
 
-export default function HomePage() {
-  return (
-    <main>
-      <Header />
-      <HeroSection />
-      <RetroComputer />
-      <FeaturedProjects />
-      <BlogPreview />
-      <Footer />
-    </main>
-  );
+export default async function HomePage() {
+  const featuredProjects = getFeaturedProjects();
+  const latestBlogs = getPublishedBlogPosts().slice(0, 3);
+
+  return <HomeClient featuredProjects={featuredProjects} latestBlogs={latestBlogs} />;
 }

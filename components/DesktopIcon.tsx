@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import { CRTLink } from "./CRTLink";
 
 type DesktopIconProps = {
   label: string;
   icon: React.ReactNode;
   href?: string;
   external?: boolean;
-  onClick?: () => void;
+  onClick?: (e?: React.MouseEvent) => void;
   className?: string;
   size?: "sm" | "md" | "lg";
 };
@@ -16,7 +16,7 @@ export function DesktopIcon({
   label,
   icon,
   href,
-  external,
+  external = false,
   onClick,
   className,
   size = "md",
@@ -35,24 +35,46 @@ export function DesktopIcon({
     onClick?.();
   };
 
-  const linkProps = href
-    ? {
-        href,
-        target: external ? "_blank" : undefined,
-        rel: external ? "noopener noreferrer" : undefined,
-        onClick: external ? undefined : handleClick,
-        className: "desktop-icon-link",
-      }
-    : { onClick: handleClick, className: "desktop-icon-link" };
+  const iconElement = (
+    <div className={`desktop-icon-frame ${sizeClass}`}>
+      {icon}
+    </div>
+  );
+
+  if (external && href) {
+    return (
+      <div className={`desktop-icon ${className ?? ""}`}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="desktop-icon-link"
+          aria-label={label}
+        >
+          {iconElement}
+          <span className="desktop-icon-label mono caption">{label}</span>
+        </a>
+      </div>
+    );
+  }
 
   return (
     <div className={`desktop-icon ${className ?? ""}`}>
-      <a {...linkProps} aria-label={label}>
-        <div className={`desktop-icon-frame ${sizeClass}`}>
-          {icon}
-        </div>
+      <CRTLink
+        href={href ?? "#"}
+        className="desktop-icon-link"
+        aria-label={label}
+        onClick={(e?: React.MouseEvent<HTMLAnchorElement>) => {
+          if (onClick) onClick(e);
+          if (e && (!href || href.startsWith("#"))) {
+            e.preventDefault();
+            onClick?.();
+          }
+        }}
+      >
+        {iconElement}
         <span className="desktop-icon-label mono caption">{label}</span>
-      </a>
+      </CRTLink>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { CRTLink } from "@/components/CRTLink";
 
 import { type Project } from "@/lib/content";
 
@@ -11,6 +11,8 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const indexLabel = String(index + 1).padStart(3, "0");
+  const openUrl = project.liveUrl || project.sourceUrl || "/";
+  const isExternal = Boolean(project.liveUrl || project.sourceUrl);
 
   return (
     <article className="project-card project-card-interactive pixel-border" data-index={indexLabel}>
@@ -55,15 +57,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       </div>
 
       <div className="project-card-actions">
-        <Link
-          href={project.sourceUrl || project.liveUrl || "/"}
-          target={project.sourceUrl || project.liveUrl ? "_blank" : undefined}
-          rel={project.sourceUrl || project.liveUrl ? "noopener noreferrer" : undefined}
+        <CRTLink
+          href={openUrl}
+          external={isExternal}
           className="btn btn--text btn-sm mono project-link"
           aria-label={`Open ${project.title}`}
         >
           OPEN PROJECT
-        </Link>
+        </CRTLink>
         {project.sourceUrl && (
           <a
             href={project.sourceUrl}

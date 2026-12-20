@@ -1,10 +1,12 @@
-import Link from "next/link";
+import { CRTLink } from "@/components/CRTLink";
 
-import { getFeaturedProjects } from "@/lib/content";
+import { type Project } from "@/lib/content";
 
-export function FeaturedProjects() {
-  const projects = getFeaturedProjects();
+type FeaturedProjectsProps = {
+  projects: Project[];
+};
 
+export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
   if (projects.length === 0) return null;
 
   return (
@@ -14,9 +16,9 @@ export function FeaturedProjects() {
           <h2 className="section-title">SELECTED WORK / FEATURED PROJECTS</h2>
           <p className="archive-sub">A selection of things built, explored or shipped.</p>
         </div>
-        <Link href="/projects" className="btn btn--text btn-sm mono">
+        <CRTLink href="/projects" className="btn btn--text btn-sm mono">
           VIEW ALL PROJECTS
-        </Link>
+        </CRTLink>
       </div>
       <div className="grid-2">
         {projects.map((project) => (

@@ -12,7 +12,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deveshgautam0/Higgsfield.git"
+    "url": "git+https://github.com/deveshgautam0/Devesh-Blog.git"
   },
   "keywords": [
     "portfolio",
@@ -24,7 +24,7 @@
   "author": "Devesh Gautam",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/deveshgautam0/Higgsfield/issues"
+    "url": "https://github.com/deveshgautam0/Devesh-Blog/issues"
   },
   "homepage": "https://deveshgautam.com",
   "dependencies": {
@@ -33,7 +33,9 @@
     "@types/react-dom": "^19.3.0",
     "next": "^15.5.31",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
