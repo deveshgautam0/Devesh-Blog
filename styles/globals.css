@@ -1,0 +1,31 @@
+/* ============================================================
+   GLOBAL STYLES — Design System Entry Point
+   Imports all modular stylesheet files in dependency order.
+   ============================================================ */
+
+/* 1. Design tokens */
+@import "./tokens.css";
+
+/* 2. Typography */
+@import "./typography.css";
+
+/* 3. Global layout */
+@import "./layout.css";
+
+/* 4. Pixel borders */
+@import "./pixel-borders.css";
+
+/* 5. CRT effects */
+@import "./crt.css";
+
+/* 6. Buttons */
+@import "./buttons.css";
+
+/* 7. Navigation */
+@import "./navigation.css";
+
+/* 8. Responsive utilities */
+@import "./responsive.css";
+
+/* 9. Home page */
+@import "./home.css";

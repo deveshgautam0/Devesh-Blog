@@ -1,0 +1,37 @@
+collections:
+  - name: projects
+    label: Projects
+    path: content/projects
+    image_uploads: public/uploads
+    create: true
+    fields:
+      - { name: title, label: Title, widget: string, required: true }
+      - { name: slug, label: Slug, widget: string, required: true, hint: "URL-friendly identifier (e.g. my-project)" }
+      - { name: shortDescription, label: Short Description, widget: text, required: true }
+      - { name: longDescription, label: Full Description, widget: rich-text }
+      - { name: thumbnail, label: Thumbnail Image, widget: image, required: true }
+      - { name: technologies, label: Technologies, widget: list, field: { name: tech, widget: string, label: Technology } }
+      - { name: year, label: Year, widget: number }
+      - { name: category, label: Category, widget: string }
+      - { name: liveUrl, label: Live Project URL, widget: string }
+      - { name: sourceUrl, label: GitHub Repository URL, widget: string }
+      - { name: featured, label: Featured on Homepage, widget: boolean, default: false }
+      - { name: displayOrder, label: Display Order, widget: number, default: 0, hint: "Lower numbers appear first" }
+      - { name: published, label: Published, widget: boolean, default: true }
+
+  - name: blogs
+    label: Blogs
+    path: content/blogs
+    image_uploads: public/uploads
+    create: true
+    fields:
+      - { name: title, label: Title, widget: string, required: true }
+      - { name: slug, label: Slug, widget: string, required: true, hint: "URL-friendly identifier (e.g. my-article)" }
+      - { name: excerpt, label: Excerpt, widget: text, required: true }
+      - { name: coverImage, label: Cover Image, widget: image }
+      - { name: publishedAt, label: Publication Date, widget: date, required: true }
+      - { name: category, label: Category, widget: string }
+      - { name: tags, label: Tags, widget: list, field: { name: tag, widget: string, label: Tag } }
+      - { name: body, label: Article Body, widget: rich-text, required: true }
+      - { name: featured, label: Featured, widget: boolean, default: false }
+      - { name: published, label: Published, widget: boolean, default: true }

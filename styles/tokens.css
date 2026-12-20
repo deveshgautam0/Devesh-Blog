@@ -1,0 +1,50 @@
+/* ============================================================
+   1. DESIGN TOKENS
+   Retro CRT / Macintosh portfolio — deveshgautam.com
+   Source of truth for all colors, typography vars, and z-index.
+   ============================================================ */
+
+:root {
+  /* --- Color palette (spec section 3.1) --- */
+  --bg: #080808;
+  --bg-soft: #111110;
+  --surface: #1D1B19;
+  --surface-raised: #292724;
+  --screen: #E7E5DF;
+  --screen-white: #F5F4EF;
+  --ink: #111111;
+  --text: #F3F1EC;
+  --text-muted: #AAA7A0;
+  --line: #45423E;
+  --line-light: #C3C0B8;
+  --accent: #ED670F;
+  --accent-dark: #A94A12;
+  --phosphor: #F0EDE4;
+
+  /* --- Typography roles (spec section 3.2) --- */
+  --font-display: "Georgia", "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Monaco, "Cascadia Code", "Liberation Mono", monospace;
+
+  /* --- Type scale --- */
+  --text-body: 1rem;
+  --line-height-body: 1.6;
+
+  /* --- Z-index layers --- */
+  --z-content: 1;
+  --z-crt-overlay: 40;
+  --z-nav: 50;
+  --z-transition: 9999;
+
+  /* --- Spacing --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+}

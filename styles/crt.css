@@ -1,0 +1,110 @@
+/* ============================================================
+   5. CRT EFFECTS
+   Scanlines, noise, vignette, dither patterns, phosphor glow.
+   Subtle enough that content remains readable.
+   ============================================================ */
+
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-crt-overlay);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.10) 2px 3px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.crt-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.30) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.crt-phosphor-glow {
+  position: relative;
+}
+
+.crt-phosphor-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(237, 103, 15, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.dither-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23111110'/%3E%3Cpath fill='%231d1b19' d='M0 0h2v2H0zM2 2h2v2H2z'/%3E%3C/svg%3E");
+}
+
+.image-pixelated {
+  image-rendering: pixelated;
+}
+
+.image-smooth {
+  image-rendering: auto;
+}
+
+.crt-flicker {
+  animation: crt-flicker 8s ease-in-out infinite;
+}
+
+@keyframes crt-flicker {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.30; }
+  95%, 96% { opacity: 0.28; }
+}
+
+.crt-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  animation: crt-led-pulse 3s ease-in-out infinite;
+}
+
+@keyframes crt-led-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-flicker,
+  .crt-led {
+    animation: none;
+    opacity: 0.35;
+  }
+  .crt-led {
+    opacity: 1;
+  }
+}

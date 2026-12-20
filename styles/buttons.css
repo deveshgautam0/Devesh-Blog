@@ -1,0 +1,102 @@
+/* ============================================================
+   6. BUTTONS
+   Vintage button styling: pixel borders, physical press,
+   inset/outset shadows, orange accent for active states.
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  border: 2px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.1s ease, color 0.1s ease, background-color 0.1s ease;
+  line-height: 1;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:active {
+  transform: translate(1px, 1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn--accent {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(237, 103, 15, 0.08);
+}
+
+.btn--accent:hover {
+  border-color: var(--accent-dark);
+  color: var(--accent-dark);
+  background: rgba(169, 74, 18, 0.12);
+}
+
+.btn--primary {
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.btn--primary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn--danger {
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+}
+
+.btn--danger:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn--outline {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.btn--outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.65rem;
+}
+
+.btn-lg {
+  padding: 0.9rem 1.5rem;
+  font-size: 0.85rem;
+}
+
+.btn-icon {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+}
+
+.btn-group {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
